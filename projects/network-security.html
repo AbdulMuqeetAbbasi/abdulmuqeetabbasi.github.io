@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="A three-building GNS3 network design that keeps a compromised user machine away from storage with 802.1X, VLANs and firewall zones." name="description"/>
+<meta content="#0e1014" name="theme-color"/>
+<meta content="Enterprise Network Security Design &#8212; Abdul Muqeet Abbasi" property="og:title"/>
+<meta content="A three-building GNS3 network design that keeps a compromised user machine away from storage with 802.1X, VLANs and firewall zones." property="og:description"/>
+<meta content="article" property="og:type"/>
+<!-- partial:social -->
+<link href="https://abdulmuqeetabbasi.github.io/projects/network-security.html" rel="canonical"/>
+<meta content="https://abdulmuqeetabbasi.github.io/projects/network-security.html" property="og:url"/>
+<meta content="https://abdulmuqeetabbasi.github.io/assets/share.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- /partial:social -->
+<title>Enterprise Network Security Design &#8212; Abdul Muqeet Abbasi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" fetchpriority="low" href="../assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/site.css" rel="stylesheet"/>
+<script defer="" src="../assets/config.js"></script>
+<script defer="" src="../assets/script.js"></script>
+<script src="../assets/project-sculpture.js" type="module"></script>
+<script src="../assets/network-map.js" type="module"></script>
+</head>
+<body class="case-page v5-editorial">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- partial:header -->
+<header class="nav-shell">
+<nav aria-label="Primary navigation" class="container nav">
+<a aria-label="Abdul Muqeet &#8212; home" class="brand" href="../index.html" title="AM monogram &#183; Home">
+<span aria-hidden="true" class="brand-mark"><i></i><i></i></span>
+<span class="brand-name">abdul<span class="brand-dot">.</span></span>
+</a>
+<div aria-label="Portfolio sections" class="nav-center"><a href="../index.html#work"><span class="nav-no">01</span> Projects</a><a href="../index.html#approach"><span class="nav-no">02</span> Method</a><a href="../index.html#experience"><span class="nav-no">03</span> Experience</a><a href="../index.html#contact"><span class="nav-no">04</span> Contact</a></div>
+<div class="nav-actions"><a class="resume-nav-pill" href="../resume.html" title="Open full printable resume"><span>Resume</span><span class="ext-arrow">&#8599;</span></a>
+<button aria-label="Open quick navigation" class="command-btn" data-command-open="" type="button"><span>Index</span></button>
+<button aria-label="Toggle theme" class="icon-btn" data-theme-toggle="" type="button"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<div aria-label="Case study edition information" class="edition-bar case-edition"><div class="container edition-grid"><span>CASE STUDY / 05</span><span>SECURITY ARCHITECTURE</span><span class="edition-location">ISLAMABAD / PAKISTAN</span><span>2026</span></div></div>
+<main id="main">
+<section class="container page-hero page-hero-split">
+<a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
+<div>
+<h1>Enterprise Network Security Design</h1>
+<p class="lede">Three buildings, segmented so a compromised user machine has no route to storage. Devices must authenticate at the switch port, and each zone reaches only what it needs.</p>
+<div class="project-meta"><span class="tag">GNS3</span><span class="tag">802.1X</span><span class="tag">VLANs</span><span class="tag">Firewall zones</span><span class="tag">DHCP snooping</span><span class="tag">DAI</span><span class="tag">SAN</span></div>
+</div>
+<div class="sculpture" data-sculpture="network-security"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
+<div class="case-summary"><div><small>Type</small><strong>GNS3 network design</strong></div><div><small>Threat</small><strong>Lateral movement</strong></div><div><small>Entry control</small><strong>802.1X at the switch port</strong></div><div><small>Crown jewels</small><strong>Isolated SAN</strong></div></div>
+</section>
+<div class="container project-content">
+<article class="prose">
+<section class="demo" data-network-map="" id="try">
+<div class="demo-head"><h2>Can you reach storage?</h2><p>Pick where you have landed and what you want. The design decides how far you get.</p></div>
+<div class="network-controls">
+<div><label for="network-from">You are on</label><select id="network-from"><option value="pc">A user's PC, signed in</option><option value="laptop">An unknown laptop, plugged in</option><option value="spoof">A PC faking the gateway</option><option value="app">The application server</option><option value="admin">The network admin's machine</option></select></div>
+<div><label for="network-to">You want</label><select id="network-to"><option value="storage">Storage</option><option value="app">The application server</option><option value="management">Switch management</option></select></div>
+<button class="btn" data-network-replay="" type="button">Replay</button>
+</div>
+<div class="network-map" data-renderer="loading"><canvas aria-hidden="true"></canvas><div aria-hidden="true" class="network-labels"></div></div>
+<div aria-atomic="true" aria-live="polite" class="network-result" data-result="blocked"><strong data-network-title="">Stopped at the firewall.</strong><p data-network-copy="">Storage only talks to approved hosts and servers. No user or admin machine has a route to the SAN.</p></div>
+<p class="demo-note">An illustration of the design's policy, not live traffic.</p>
+</section>
+<h2 id="problem">Flat networks fall in one move</h2>
+<p>On a flat network, one infected laptop can see everything: servers, switches, backups. Three buildings make it worse, because every uplink is another way across. This design assumes a machine will be compromised and limits what that is worth.</p>
+<h2 id="zones">Five zones, one rule</h2>
+<p>I designed five zones around one rule: nothing crosses a boundary unless a documented application needs it.</p>
+<table class="fact-table"><thead><tr><th scope="col">Zone</th><th scope="col">Who gets in</th></tr></thead><tbody>
+<tr><th scope="row">Users</th><td>Devices that pass 802.1X at the switch port</td></tr>
+<tr><th scope="row">Servers and DMZ</th><td>Documented application traffic, through the firewall</td></tr>
+<tr><th scope="row">CCTV and VoIP</th><td>Their own networks, away from user machines</td></tr>
+<tr><th scope="row">Management</th><td>Network administrators, on a protected path</td></tr>
+<tr><th scope="row">Storage</th><td>Approved hosts and servers, on a dedicated SAN network</td></tr>
+</tbody></table>
+<h2 id="controls">What stops each move</h2>
+<table class="fact-table"><thead><tr><th scope="col">Attacker's move</th><th scope="col">Control</th></tr></thead><tbody>
+<tr><th scope="row">Plug in a rogue device</th><td>802.1X: no identity, no access</td></tr>
+<tr><th scope="row">Hand out fake network settings</th><td>DHCP snooping: only trusted ports may answer</td></tr>
+<tr><th scope="row">Impersonate the gateway</th><td>Dynamic ARP Inspection: claims that do not match are dropped</td></tr>
+<tr><th scope="row">Hop between networks</th><td>VLANs with firewall policy between every zone</td></tr>
+<tr><th scope="row">Take over the switches</th><td>Management kept off user-facing networks</td></tr>
+<tr><th scope="row">Reach the data</th><td>Storage isolated on its own SAN network</td></tr>
+</tbody></table>
+<h2 id="cost">What it costs</h2>
+<p>Segmentation is not free. More zones mean more firewall rules, longer troubleshooting and more ways to lock out real users. The design spends that effort where a breach would hurt most: identity at the edge, and isolation around storage.</p>
+<p>A redundant firewall pair and controlled uplinks between buildings keep that protection from becoming a single point of failure.</p>
+<a class="case-next" href="eclipse.html"><div><small>Next case study</small><strong>Eclipse</strong></div><span aria-hidden="true">&#8599;</span></a>
+</article>
+<aside class="aside"><h2>On this page</h2><a href="#try">Can you reach storage?</a><a href="#problem">Flat networks</a><a href="#zones">Five zones</a><a href="#controls">What stops each move</a><a href="#cost">What it costs</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+</div>
+</main>
+
+<!-- partial:footer -->
+<footer>
+<div class="container footer-row"><span>&#169; <span data-year=""></span> Abdul Muqeet Abbasi</span><span class="footer-note">CASE STUDY / 05</span></div>
+</footer>
+<!-- /partial:footer -->
+
+<!-- partial:command-palette -->
+<div class="command-overlay" data-command-overlay="" hidden="">
+<div class="command-backdrop" data-command-close=""></div>
+<div aria-label="Quick navigation" aria-modal="true" class="command-panel" role="dialog">
+<div class="command-search">
+<input aria-label="Quick navigation search" autocomplete="off" data-command-input="" placeholder="Jump to a section, project, or action&#8230;" type="text"/>
+<button aria-label="Close command navigation" class="command-close-btn" data-command-close="" type="button">&#10005;</button>
+</div>
+<div class="command-list" data-command-list="">
+<div class="command-section-label">Sections</div>
+<a data-command-item="" href="../index.html#work"><span>01</span><div><strong>Projects</strong><small>Five project case studies</small></div></a>
+<a data-command-item="" href="../index.html#approach"><span>02</span><div><strong>Operating method</strong><small>Telemetry &#8594; Context &#8594; Decision</small></div></a>
+<a data-command-item="" href="../index.html#experience"><span>03</span><div><strong>Experience &amp; tool index</strong><small>Experience, training, and tools</small></div></a>
+<a data-command-item="" href="../index.html#contact"><span>04</span><div><strong>Contact</strong><small>Get in touch</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html#soc-workspace"><span>SOC</span><div><strong>SOC investigation map</strong><small>Observe, investigate, contain</small></div></a>
+<div class="command-section-label">Projects</div>
+<a data-command-item="" href="../projects/eclipse.html"><span class="command-num">1</span><div><strong>Eclipse</strong><small>Supply-chain security &#183; npm updates</small></div></a>
+<a data-command-item="" href="../projects/antivenom.html"><span class="command-num">2</span><div><strong>Antivenom</strong><small>Malware detection &#183; Python packages</small></div></a>
+<a data-command-item="" href="../projects/chaukidar.html"><span class="command-num">3</span><div><strong>Chaukidar</strong><small>Scam defence &#183; Android</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html"><span class="command-num">4</span><div><strong>SOC Detection Lab</strong><small>Detection engineering &#183; Wazuh + Sysmon</small></div></a>
+<a data-command-item="" href="../projects/network-security.html" aria-current="page"><span class="command-num">5</span><div><strong>Enterprise Network Security Design</strong><small>Segmentation &#183; 802.1X + VLANs</small></div></a>
+<div class="command-section-label">Actions</div>
+<a data-command-item="" href="../resume.html"><span>CV</span><div><strong>Printable Resume</strong><small>Experience, education &amp; skills</small></div></a>
+<button data-command-item="" data-command-theme="" type="button"><span>&#9680;</span><div><strong>Toggle Theme</strong><small>Switch between dark and light mode</small></div></button>
+<a data-command-item="" href="mailto:muqeetabdul014@gmail.com"><span>&#9993;</span><div><strong>Email Abdul Muqeet Abbasi</strong><small>muqeetabdul014@gmail.com</small></div></a>
+<p class="command-empty" data-command-empty="" hidden="" role="status">No matches. Try SOC, network, resume, or contact.</p></div>
+</div>
+</div>
+<!-- /partial:command-palette -->
+
+</body>
+</html>

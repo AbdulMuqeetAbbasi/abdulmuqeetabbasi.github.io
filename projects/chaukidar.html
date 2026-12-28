@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Chaukidar is an Android scam guard for links, messages, OTP requests and QR codes in English, Urdu and Roman Urdu." name="description"/>
+<meta content="#0e1014" name="theme-color"/>
+<meta content="Chaukidar &#8212; Abdul Muqeet Abbasi" property="og:title"/>
+<meta content="Chaukidar is an Android scam guard for links, messages, OTP requests and QR codes in English, Urdu and Roman Urdu." property="og:description"/>
+<meta content="article" property="og:type"/>
+<!-- partial:social -->
+<link href="https://abdulmuqeetabbasi.github.io/projects/chaukidar.html" rel="canonical"/>
+<meta content="https://abdulmuqeetabbasi.github.io/projects/chaukidar.html" property="og:url"/>
+<meta content="https://abdulmuqeetabbasi.github.io/assets/share.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- /partial:social -->
+<title>Chaukidar &#8212; Abdul Muqeet Abbasi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" fetchpriority="low" href="../assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/site.css" rel="stylesheet"/>
+<script defer="" src="../assets/config.js"></script>
+<script defer="" src="../assets/script.js"></script>
+<script src="../assets/project-sculpture.js" type="module"></script>
+<script src="../assets/demos.js" type="module"></script>
+</head>
+<body class="case-page v5-editorial">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- partial:header -->
+<header class="nav-shell">
+<nav aria-label="Primary navigation" class="container nav">
+<a aria-label="Abdul Muqeet &#8212; home" class="brand" href="../index.html" title="AM monogram &#183; Home">
+<span aria-hidden="true" class="brand-mark"><i></i><i></i></span>
+<span class="brand-name">abdul<span class="brand-dot">.</span></span>
+</a>
+<div aria-label="Portfolio sections" class="nav-center"><a href="../index.html#work"><span class="nav-no">01</span> Projects</a><a href="../index.html#approach"><span class="nav-no">02</span> Method</a><a href="../index.html#experience"><span class="nav-no">03</span> Experience</a><a href="../index.html#contact"><span class="nav-no">04</span> Contact</a></div>
+<div class="nav-actions"><a class="resume-nav-pill" href="../resume.html" title="Open full printable resume"><span>Resume</span><span class="ext-arrow">&#8599;</span></a>
+<button aria-label="Open quick navigation" class="command-btn" data-command-open="" type="button"><span>Index</span></button>
+<button aria-label="Toggle theme" class="icon-btn" data-theme-toggle="" type="button"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<div aria-label="Case study edition information" class="edition-bar case-edition"><div class="container edition-grid"><span>CASE STUDY / 03</span><span>MOBILE SCAM DEFENCE</span><span class="edition-location">ISLAMABAD / PAKISTAN</span><span>2026</span></div></div>
+<main id="main">
+<section class="container page-hero page-hero-split">
+<a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
+<div>
+<h1>Chaukidar</h1>
+<p class="lede">A night watchman for your parents' phone. Chaukidar guards Android users against scam links, messages, OTP requests and QR codes, in English, Urdu and Roman Urdu.</p>
+<div class="project-meta"><span class="tag">Flutter</span><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">On-device AI</span><span class="tag">ML Kit OCR</span></div>
+</div>
+<div class="sculpture" data-sculpture="chaukidar"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
+<div class="case-summary"><div><small>Scams caught</small><strong>93.6% in blind testing</strong></div><div><small>Languages</small><strong>English, Urdu, Roman Urdu</strong></div><div><small>Phishing sites known offline</small><strong>426,000</strong></div><div><small>Message text</small><strong>Scanned on the phone</strong></div></div>
+</section>
+<div class="container project-content">
+<article class="prose">
+<section class="demo" data-scam-check="" id="try">
+<div class="demo-head"><h2>Try to scam it.</h2><p>Write the most convincing scam you can, or start with one of these.</p></div>
+<div class="demo-body">
+<div aria-label="Example messages" class="scam-samples" role="group"><button data-sample="Aap ki gari ka e-challan Rs 1500 pending hai. 24 ghante mein pay karein: https://psca-echallan.example/pay" type="button">Fake e-challan</button><button data-sample="M U B A R A K ! Aap ne Rs 50,000 ka I N A A M jeeta hai. Apna OTP foran bhejo" type="button">Spaced-out prize</button><button data-sample="Ghalti se aap ke account mein 5000 bhej diye. Please wapas kar dein, meri ammi hospital mein hain." type="button">Sent by mistake</button><button data-sample="Your OTP is 482913. Never share this code with anyone." type="button">A real OTP</button><button data-sample="Ammi, aaj khane mein kya bana hai? Main 6 baje tak aa jaunga." type="button">Text to Ammi</button></div>
+<form><label for="scam-text">Your message</label><textarea id="scam-text" maxlength="1500" placeholder="Dear customer, your account will be blocked today&#8230;" rows="4"></textarea>
+<div class="demo-actions"><button class="btn primary" type="submit">Check message</button></div></form>
+<div aria-live="polite" class="scam-output" data-scam-output="" hidden=""><strong data-scam-title=""></strong><p class="scam-quote" data-scam-quote=""></p><ul data-scam-reasons=""></ul></div>
+<noscript><p>This demo needs JavaScript. The rest of the page does not.</p></noscript>
+</div>
+<p class="demo-note">These are the app's own message rules and link checks, running in your browser. Nothing you type leaves this page. On the phone, an AI model and an offline phishing list back them up.</p>
+</section>
+<h2 id="problem">The dangerous moment is the tap</h2>
+<p>Scam awareness posters do not help when a message says the electricity is about to be cut off. Chaukidar stands between the tap and the damage. It becomes the phone's default browser, so a link tapped in WhatsApp or SMS is checked before the page opens. Apps that open links in their own built-in browser are the exception.</p>
+<h2 id="guards">What it guards</h2>
+<table class="fact-table"><thead><tr><th scope="col">Guard</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row">Links</th><td>Trusted sites open instantly. Scam links hit a red screen with a spoken Urdu warning.</td></tr>
+<tr><th scope="row">Messages</th><td>WhatsApp and SMS notifications are checked before the chat is opened, even with the app closed.</td></tr>
+<tr><th scope="row">OTP codes</th><td>If someone asks for "the code" within ten minutes of a real OTP arriving, it raises an account-takeover alarm.</td></tr>
+<tr><th scope="row">QR codes and screenshots</th><td>Codes are checked before they open. English and Roman Urdu text inside images is read on the phone and scanned.</td></tr>
+<tr><th scope="row">Family</th><td>A son, daughter or parent holds the PIN. Blocked links stay blocked until they say otherwise.</td></tr>
+</tbody></table>
+<h2 id="engine">Four opinions, one verdict</h2>
+<p>Each message goes to four detectors at once: 65 language rules, a link inspector, a sender check and an on-device AI model. One confident detector is enough to warn, and several weak hints add up.</p>
+<ul>
+<li><strong>It reads like a scammer writes.</strong> Spaced letters, look-alike characters and mixed Urdu spellings are normalised first.</li>
+<li><strong>It is hard to talk round.</strong> Pasting "never share your OTP" under a scam does not lower the score.</li>
+<li><strong>The AI cannot panic alone.</strong> Without support from another detector it needs to be very sure, which keeps genuine bank messages quiet.</li>
+</ul>
+<h2 id="new">What I built, and what is new</h2>
+<p>I built the detection engine, the Android guards and the app around them. Three ideas make it different:</p>
+<ul>
+<li><strong>It connects events, not just words.</strong> A real OTP followed by someone asking for "the code" is an account takeover. An unknown call followed by an OTP is the fake-courier trick. Each looks harmless alone.</li>
+<li><strong>It is built for Roman Urdu.</strong> The same word has many spellings, so messages are brought to one form before any rule runs.</li>
+<li><strong>New scams do not need a new app.</strong> Rules arrive as signed packs. A pack can remove trust but never add it, so even a stolen signing key cannot whitelist a scam site.</li>
+</ul>
+<p>The lookalike-domain checks are ported from the open-source tool dnstwist.</p>
+<p class="tested"><strong>How it was tested:</strong> the first run on unseen Roman Urdu messages caught 93.6% of scams with 4.5% false alarms. On messages from a real phone, it warned on 9 of 10 scams and 3.0% of 362 genuine ones.</p>
+<a class="case-next" href="soc-lab.html"><div><small>Next case study</small><strong>SOC Detection Lab</strong></div><span aria-hidden="true">&#8599;</span></a>
+</article>
+<aside class="aside"><h2>On this page</h2><a href="#try">Try to scam it</a><a href="#problem">The dangerous moment</a><a href="#guards">What it guards</a><a href="#engine">Four opinions</a><a href="#new">What is new</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+</div>
+</main>
+
+<!-- partial:footer -->
+<footer>
+<div class="container footer-row"><span>&#169; <span data-year=""></span> Abdul Muqeet Abbasi</span><span class="footer-note">CASE STUDY / 03</span></div>
+</footer>
+<!-- /partial:footer -->
+
+<!-- partial:command-palette -->
+<div class="command-overlay" data-command-overlay="" hidden="">
+<div class="command-backdrop" data-command-close=""></div>
+<div aria-label="Quick navigation" aria-modal="true" class="command-panel" role="dialog">
+<div class="command-search">
+<input aria-label="Quick navigation search" autocomplete="off" data-command-input="" placeholder="Jump to a section, project, or action&#8230;" type="text"/>
+<button aria-label="Close command navigation" class="command-close-btn" data-command-close="" type="button">&#10005;</button>
+</div>
+<div class="command-list" data-command-list="">
+<div class="command-section-label">Sections</div>
+<a data-command-item="" href="../index.html#work"><span>01</span><div><strong>Projects</strong><small>Five project case studies</small></div></a>
+<a data-command-item="" href="../index.html#approach"><span>02</span><div><strong>Operating method</strong><small>Telemetry &#8594; Context &#8594; Decision</small></div></a>
+<a data-command-item="" href="../index.html#experience"><span>03</span><div><strong>Experience &amp; tool index</strong><small>Experience, training, and tools</small></div></a>
+<a data-command-item="" href="../index.html#contact"><span>04</span><div><strong>Contact</strong><small>Get in touch</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html#soc-workspace"><span>SOC</span><div><strong>SOC investigation map</strong><small>Observe, investigate, contain</small></div></a>
+<div class="command-section-label">Projects</div>
+<a data-command-item="" href="../projects/eclipse.html"><span class="command-num">1</span><div><strong>Eclipse</strong><small>Supply-chain security &#183; npm updates</small></div></a>
+<a data-command-item="" href="../projects/antivenom.html"><span class="command-num">2</span><div><strong>Antivenom</strong><small>Malware detection &#183; Python packages</small></div></a>
+<a data-command-item="" href="../projects/chaukidar.html" aria-current="page"><span class="command-num">3</span><div><strong>Chaukidar</strong><small>Scam defence &#183; Android</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html"><span class="command-num">4</span><div><strong>SOC Detection Lab</strong><small>Detection engineering &#183; Wazuh + Sysmon</small></div></a>
+<a data-command-item="" href="../projects/network-security.html"><span class="command-num">5</span><div><strong>Enterprise Network Security Design</strong><small>Segmentation &#183; 802.1X + VLANs</small></div></a>
+<div class="command-section-label">Actions</div>
+<a data-command-item="" href="../resume.html"><span>CV</span><div><strong>Printable Resume</strong><small>Experience, education &amp; skills</small></div></a>
+<button data-command-item="" data-command-theme="" type="button"><span>&#9680;</span><div><strong>Toggle Theme</strong><small>Switch between dark and light mode</small></div></button>
+<a data-command-item="" href="mailto:muqeetabdul014@gmail.com"><span>&#9993;</span><div><strong>Email Abdul Muqeet Abbasi</strong><small>muqeetabdul014@gmail.com</small></div></a>
+<p class="command-empty" data-command-empty="" hidden="" role="status">No matches. Try SOC, network, resume, or contact.</p></div>
+</div>
+</div>
+<!-- /partial:command-palette -->
+
+</body>
+</html>

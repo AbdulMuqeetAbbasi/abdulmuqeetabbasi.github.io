@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Wazuh rules that catch Office macros launching PowerShell, run in Wazuh 4.14.1 on 16 Sysmon events and tied to a triage path." name="description"/>
+<meta content="#0e1014" name="theme-color"/>
+<meta content="SOC Detection Lab &#8212; Abdul Muqeet Abbasi" property="og:title"/>
+<meta content="Wazuh rules that catch Office macros launching PowerShell, run in Wazuh 4.14.1 on 16 Sysmon events and tied to a triage path." property="og:description"/>
+<meta content="article" property="og:type"/>
+<!-- partial:social -->
+<link href="https://abdulmuqeetabbasi.github.io/projects/soc-lab.html" rel="canonical"/>
+<meta content="https://abdulmuqeetabbasi.github.io/projects/soc-lab.html" property="og:url"/>
+<meta content="https://abdulmuqeetabbasi.github.io/assets/share.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- /partial:social -->
+<title>SOC Detection Lab &#8212; Abdul Muqeet Abbasi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" fetchpriority="low" href="../assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/site.css" rel="stylesheet"/>
+<script defer="" src="../assets/config.js"></script>
+<script defer="" src="../assets/script.js"></script>
+<script src="../assets/project-sculpture.js" type="module"></script>
+<script src="../assets/soc-map.js" type="module"></script>
+<script src="../assets/soc-rules.js" type="module"></script>
+</head>
+<body class="case-page v5-editorial">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- partial:header -->
+<header class="nav-shell">
+<nav aria-label="Primary navigation" class="container nav">
+<a aria-label="Abdul Muqeet &#8212; home" class="brand" href="../index.html" title="AM monogram &#183; Home">
+<span aria-hidden="true" class="brand-mark"><i></i><i></i></span>
+<span class="brand-name">abdul<span class="brand-dot">.</span></span>
+</a>
+<div aria-label="Portfolio sections" class="nav-center"><a href="../index.html#work"><span class="nav-no">01</span> Projects</a><a href="../index.html#approach"><span class="nav-no">02</span> Method</a><a href="../index.html#experience"><span class="nav-no">03</span> Experience</a><a href="../index.html#contact"><span class="nav-no">04</span> Contact</a></div>
+<div class="nav-actions"><a class="resume-nav-pill" href="../resume.html" title="Open full printable resume"><span>Resume</span><span class="ext-arrow">&#8599;</span></a>
+<button aria-label="Open quick navigation" class="command-btn" data-command-open="" type="button"><span>Index</span></button>
+<button aria-label="Toggle theme" class="icon-btn" data-theme-toggle="" type="button"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<div aria-label="Case study edition information" class="edition-bar case-edition"><div class="container edition-grid"><span>CASE STUDY / 04</span><span>DETECTION ENGINEERING</span><span class="edition-location">ISLAMABAD / PAKISTAN</span><span>2026</span></div></div>
+<main id="main">
+<section class="container page-hero page-hero-split">
+<a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
+<div>
+<h1>SOC Detection Lab</h1>
+<p class="lede">Catches an Office macro at the first process it starts. Word launches PowerShell, Sysmon records it, three Wazuh rules rank it, and a triage path settles it.</p>
+<div class="project-meta"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">Windows</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">PCRE2</span></div>
+</div>
+<div class="sculpture" data-sculpture="soc-lab"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
+<div class="case-summary"><div><small>Wazuh 4.14.1 run</small><strong>16 of 16 events</strong></div><div><small>Wazuh rules</small><strong>3, ranked by severity</strong></div><div><small>Source</small><strong>Sysmon Event ID 1</strong></div><div><small>ATT&amp;CK</small><strong>T1059.001, T1204.002, T1027, T1105</strong></div></div>
+</section>
+<div class="container soc-example-section"><section aria-labelledby="soc-heading" class="soc-workspace" data-soc-app="" id="soc-workspace">
+<div class="soc-heading"><div><h2 id="soc-heading">From endpoint event<br/><em>to analyst review.</em></h2></div><p>Follow a simulated PowerShell event through Wazuh, then compare application access before and after containment.</p></div>
+<div class="soc-controls"><div aria-label="Investigation stage" class="soc-stages" role="group"><button aria-pressed="true" data-soc-stage="observe" type="button"><span>01</span> Observe</button><button aria-pressed="false" data-soc-stage="investigate" type="button"><span>02</span> Investigate</button><button aria-pressed="false" data-soc-stage="contain" type="button"><span>03</span> Contain</button></div><span class="soc-lab-label">SIMULATED SCENARIO</span></div>
+<div class="soc-layout">
+<div class="soc-visual">
+<div class="soc-map" data-renderer="loading" data-stage="observe" id="soc-map">
+<canvas aria-hidden="true" id="soc-canvas"></canvas>
+<div class="soc-fallback" id="soc-fallback"><span>Endpoints &amp; network</span><b>&#8595;</b><span>Wazuh server &#8594; Indexer</span><b>&#8595;</b><span>Analyst investigation &#8594; Response</span></div>
+<div class="soc-labels" id="soc-labels"></div>
+<div class="soc-map-caption"><span>USER + SERVER ZONES</span><span>DETECTION + RESPONSE</span></div>
+</div>
+<div class="soc-map-toolbar"><div class="soc-legend"><span class="legend-traffic">Traffic</span><span class="legend-telemetry">Telemetry / alerts</span><span class="legend-alert">Investigation</span><span class="legend-blocked">Blocked</span></div><div><button hidden="" id="soc-reset" type="button">Reset view</button><button aria-pressed="false" hidden="" id="soc-motion" type="button">Pause motion</button></div></div>
+</div>
+<aside aria-label="Investigation evidence" class="soc-inspector">
+<div aria-atomic="true" aria-live="polite" class="soc-stage-copy"><span class="kicker" id="soc-stage-label">01 / OBSERVE</span><h3 id="soc-stage-title">Establish the baseline.</h3><p id="soc-summary">WS-01 can reach the application server through the firewall. Allowed application traffic and separate telemetry paths are visible.</p></div>
+<label class="soc-select-label" for="soc-asset">Inspect an asset</label><select id="soc-asset"><option value="ws01">WS-01 / User endpoint</option><option value="ws02">WS-02 / User endpoint</option><option value="firewall">Firewall / Trust boundary</option><option value="app">APP-01 / Application server</option><option value="manager">Wazuh server / Analysis</option><option value="indexer">Indexer / Alert storage</option><option value="analyst">Analyst / Investigation</option></select>
+<div aria-atomic="true" aria-live="polite" class="soc-detail" id="soc-detail"><h4 id="soc-detail-title">WS-01 / User endpoint</h4><p id="soc-detail-copy">Sysmon events are collected by the Wazuh agent. Application access passes through the firewall.</p><dl id="soc-evidence"><div><dt>Source</dt><dd>Sysmon + Wazuh agent</dd></div><div><dt>Network</dt><dd>Application route allowed</dd></div><div><dt>Analyst action</dt><dd>Establish expected behavior</dd></div></dl><a href="#event" id="soc-case-link">See the event fields &#8594;</a></div>
+</aside>
+</div>
+<p class="soc-instruction">Select an asset or use the inspector. Drag the map to adjust the view. Containment here is a simulated firewall policy change; it does not operate on a real network.</p>
+</section></div>
+<div class="container project-content">
+<article class="prose">
+<h2 id="event">The event</h2>
+<p>A Word document has almost no reason to start a command shell. When it does, a macro or an exploit is usually behind it. Sysmon Event ID 1 records every process start, and five of its fields carry the case.</p>
+<table class="fact-table"><thead><tr><th scope="col">Field</th><th scope="col">What it answers</th></tr></thead><tbody>
+<tr><th scope="row"><code>ParentImage</code></th><td>Who started it? <code>WINWORD.EXE</code> is the red flag.</td></tr>
+<tr><th scope="row"><code>Image</code></th><td>What started? <code>powershell.exe</code> or <code>pwsh.exe</code>.</td></tr>
+<tr><th scope="row"><code>CommandLine</code></th><td>What was it told to do? Encoded commands raise the stakes.</td></tr>
+<tr><th scope="row"><code>User</code></th><td>Whose session is exposed?</td></tr>
+<tr><th scope="row"><code>ProcessGuid</code></th><td>What did it do next? This ties the process to later network and file events.</td></tr>
+</tbody></table>
+<h2 id="rule">The rules</h2>
+<p>Three Wazuh rules, not one. The first catches the behaviour. The other two raise the severity when the command is encoded or downloads something, so the analyst sees the worst case first.</p>
+<section class="demo" data-soc-rules-demo="" id="try">
+<div class="demo-head"><h2>Fire the rules.</h2><p>Pick an event. The three rules decide, live in your browser.</p></div>
+<div class="demo-body">
+<div aria-label="Sample events" class="scam-samples" data-rule-events="" role="group"></div>
+<div aria-live="polite" class="scam-output" data-rule-output="" hidden=""><strong data-rule-title=""></strong><p class="scam-quote" data-rule-detail=""></p><dl class="event-fields" data-rule-fields=""></dl><p data-rule-next=""></p></div>
+<noscript><p>This demo needs JavaScript. The rest of the page does not.</p></noscript>
+</div>
+<p class="demo-note">The events were written to test these rules, not recorded on a real host. Take the <a download="" href="../assets/soc-rules/office-powershell.xml">rule file</a> or <a download="" href="../assets/soc-rules/test-events.json">all 16 events</a>, or see everything <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab" rel="noopener noreferrer" target="_blank">on GitHub</a>.</p>
+</section>
+<pre data-soc-rules=""><code>&lt;group name="sysmon,windows,office_child_process,"&gt;
+  &lt;rule id="100110" level="12"&gt;
+    &lt;if_group&gt;sysmon_event1&lt;/if_group&gt;
+    &lt;field name="win.eventdata.parentImage" type="pcre2"&gt;(?i)\\(winword|excel|powerpnt|outlook|onenote)\.exe$&lt;/field&gt;
+    &lt;field name="win.eventdata.image" type="pcre2"&gt;(?i)\\(powershell|pwsh)\.exe$&lt;/field&gt;
+    &lt;description&gt;Office started PowerShell: $(win.eventdata.parentImage)&lt;/description&gt;
+    &lt;mitre&gt;&lt;id&gt;T1059.001&lt;/id&gt;&lt;id&gt;T1204.002&lt;/id&gt;&lt;/mitre&gt;
+  &lt;/rule&gt;
+  &lt;rule id="100111" level="14"&gt;
+    &lt;if_sid&gt;100110&lt;/if_sid&gt;
+    &lt;field name="win.eventdata.commandLine" type="pcre2"&gt;(?i)\s[-/]e(c|n[a-z]*)?\s+(\\?["'])?[a-z0-9+/]{16,}={0,2}&lt;/field&gt;
+    &lt;description&gt;Office started PowerShell with an encoded command&lt;/description&gt;
+    &lt;mitre&gt;&lt;id&gt;T1059.001&lt;/id&gt;&lt;id&gt;T1027&lt;/id&gt;&lt;/mitre&gt;
+  &lt;/rule&gt;
+  &lt;rule id="100112" level="13"&gt;
+    &lt;if_sid&gt;100110&lt;/if_sid&gt;
+    &lt;field name="win.eventdata.commandLine" type="pcre2"&gt;(?i)(downloadstring|downloadfile|invoke-webrequest|\biwr\b|start-bitstransfer)&lt;/field&gt;
+    &lt;description&gt;Office started PowerShell that downloads a file or script&lt;/description&gt;
+    &lt;mitre&gt;&lt;id&gt;T1059.001&lt;/id&gt;&lt;id&gt;T1105&lt;/id&gt;&lt;/mitre&gt;
+  &lt;/rule&gt;
+&lt;/group&gt;</code></pre>
+<p>The rules stay on PowerShell on purpose. Office starting <code>cmd</code>, <code>wscript</code> or <code>mshta</code> is just as suspicious, but each maps to a different ATT&amp;CK technique and deserves its own rule.</p>
+<h2 id="triage">The decision</h2>
+<p>An alert is a lead, not a verdict. Four questions separate an attack from an odd but honest macro.</p>
+<table class="fact-table"><thead><tr><th scope="col">Question</th><th scope="col">Escalate</th><th scope="col">Close</th></tr></thead><tbody>
+<tr><th scope="row">What did the command do?</th><td>Hid its window, decoded or downloaded something</td><td>Ran a known script from a known share</td></tr>
+<tr><th scope="row">Where did the document come from?</th><td>Email attachment or web download</td><td>Internal template</td></tr>
+<tr><th scope="row">What happened next?</th><td>New network connection (Event ID 3) or dropped file (Event ID 11)</td><td>The process exited quietly</td></tr>
+<tr><th scope="row">Is this normal here?</th><td>First time for this user and host</td><td>Same parent and command every week</td></tr>
+</tbody></table>
+<p>On escalation, the host loses application access but keeps its Wazuh connection, so evidence keeps arriving while the threat is contained. On closure, the reason is written down and any exception stays narrow: one command, one group, never "all of Word".</p>
+<h2 id="proof">Results</h2>
+<table class="fact-table"><thead><tr><th scope="col">Event</th><th scope="col">Outcome</th></tr></thead><tbody>
+<tr><th scope="row">Encoded command from Word, Excel or OneNote, including shortened switches</th><td>3 of 3 raise rule 100111, level 14</td></tr>
+<tr><th scope="row">Download command from Word or Outlook</th><td>2 of 2 raise rule 100112, level 13</td></tr>
+<tr><th scope="row">Plain PowerShell from Word, Excel or PowerPoint</th><td>3 of 3 raise rule 100110, level 12</td></tr>
+<tr><th scope="row">Administrators, management agents, editors, print and help windows</th><td>5 of 5 stay quiet</td></tr>
+<tr><th scope="row">Lookalikes: a program named <code>mywinword.exe</code>, a folder named <code>winword.exe</code>, a different event type</th><td>3 of 3 stay quiet</td></tr>
+</tbody></table>
+<div class="case-callout"><b>Hardest part</b><span>The rules passed every offline check, then the first run in Wazuh ranked one attack too low. Wazuh stores a quoted command as <code>\"</code>, and that extra backslash hid the encoded block. One change to the pattern fixed it, and the offline test now reads commands the way Wazuh does.</span></div>
+<h2 id="alert">The alert</h2>
+<p>This is what Wazuh wrote for the encoded command from Word, shortened to the fields an analyst reads first.</p>
+<pre data-soc-alert=""><code>{
+  "timestamp": "2026-12-24T14:17:02.752+0000",
+  "id": "1798121822.11198",
+  "rule": {
+    "id": "100111",
+    "level": 14,
+    "description": "Office started PowerShell with an encoded command",
+    "mitre": {
+      "id": ["T1059.001", "T1027"]
+    }
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "parentImage": "C:\\\\Program Files\\\\Microsoft Office\\\\root\\\\Office16\\\\WINWORD.EXE",
+        "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+        "commandLine": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAHMAYQBtAHAAbABlACcA"
+      }
+    }
+  }
+}</code></pre>
+<p class="tested"><strong>How it was tested:</strong> 16 sample Sysmon events, 8 that should alert and 8 that should not, were replayed through a Wazuh 4.14.1 server with its standard rules loaded. It raised exactly 8 alerts. December 2026. <a download="" href="../assets/soc-rules/wazuh-results.json">All 8 alerts</a> as Wazuh recorded them.</p>
+<a class="case-next" href="network-security.html"><div><small>Next case study</small><strong>Enterprise Network Security Design</strong></div><span aria-hidden="true">&#8599;</span></a>
+</article>
+<aside class="aside"><h2>On this page</h2><a href="#soc-workspace">Investigation map</a><a href="#event">The event</a><a href="#rule">The rules</a><a href="#try">Fire the rules</a><a href="#triage">The decision</a><a href="#proof">Results</a><a href="#alert">The alert</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+</div>
+</main>
+
+<!-- partial:footer -->
+<footer>
+<div class="container footer-row"><span>&#169; <span data-year=""></span> Abdul Muqeet Abbasi</span><span class="footer-note">CASE STUDY / 04</span></div>
+</footer>
+<!-- /partial:footer -->
+
+<!-- partial:command-palette -->
+<div class="command-overlay" data-command-overlay="" hidden="">
+<div class="command-backdrop" data-command-close=""></div>
+<div aria-label="Quick navigation" aria-modal="true" class="command-panel" role="dialog">
+<div class="command-search">
+<input aria-label="Quick navigation search" autocomplete="off" data-command-input="" placeholder="Jump to a section, project, or action&#8230;" type="text"/>
+<button aria-label="Close command navigation" class="command-close-btn" data-command-close="" type="button">&#10005;</button>
+</div>
+<div class="command-list" data-command-list="">
+<div class="command-section-label">Sections</div>
+<a data-command-item="" href="../index.html#work"><span>01</span><div><strong>Projects</strong><small>Five project case studies</small></div></a>
+<a data-command-item="" href="../index.html#approach"><span>02</span><div><strong>Operating method</strong><small>Telemetry &#8594; Context &#8594; Decision</small></div></a>
+<a data-command-item="" href="../index.html#experience"><span>03</span><div><strong>Experience &amp; tool index</strong><small>Experience, training, and tools</small></div></a>
+<a data-command-item="" href="../index.html#contact"><span>04</span><div><strong>Contact</strong><small>Get in touch</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html#soc-workspace"><span>SOC</span><div><strong>SOC investigation map</strong><small>Observe, investigate, contain</small></div></a>
+<div class="command-section-label">Projects</div>
+<a data-command-item="" href="../projects/eclipse.html"><span class="command-num">1</span><div><strong>Eclipse</strong><small>Supply-chain security &#183; npm updates</small></div></a>
+<a data-command-item="" href="../projects/antivenom.html"><span class="command-num">2</span><div><strong>Antivenom</strong><small>Malware detection &#183; Python packages</small></div></a>
+<a data-command-item="" href="../projects/chaukidar.html"><span class="command-num">3</span><div><strong>Chaukidar</strong><small>Scam defence &#183; Android</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html" aria-current="page"><span class="command-num">4</span><div><strong>SOC Detection Lab</strong><small>Detection engineering &#183; Wazuh + Sysmon</small></div></a>
+<a data-command-item="" href="../projects/network-security.html"><span class="command-num">5</span><div><strong>Enterprise Network Security Design</strong><small>Segmentation &#183; 802.1X + VLANs</small></div></a>
+<div class="command-section-label">Actions</div>
+<a data-command-item="" href="../resume.html"><span>CV</span><div><strong>Printable Resume</strong><small>Experience, education &amp; skills</small></div></a>
+<button data-command-item="" data-command-theme="" type="button"><span>&#9680;</span><div><strong>Toggle Theme</strong><small>Switch between dark and light mode</small></div></button>
+<a data-command-item="" href="mailto:muqeetabdul014@gmail.com"><span>&#9993;</span><div><strong>Email Abdul Muqeet Abbasi</strong><small>muqeetabdul014@gmail.com</small></div></a>
+<p class="command-empty" data-command-empty="" hidden="" role="status">No matches. Try SOC, network, resume, or contact.</p></div>
+</div>
+</div>
+<!-- /partial:command-palette -->
+
+</body>
+</html>

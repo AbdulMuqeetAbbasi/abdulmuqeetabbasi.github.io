@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Eclipse compares two npm releases without running them and exposes supply-chain attacks hidden in the update." name="description"/>
+<meta content="#0e1014" name="theme-color"/>
+<meta content="Eclipse &#8212; Abdul Muqeet Abbasi" property="og:title"/>
+<meta content="Eclipse compares two npm releases without running them and exposes supply-chain attacks hidden in the update." property="og:description"/>
+<meta content="article" property="og:type"/>
+<!-- partial:social -->
+<link href="https://abdulmuqeetabbasi.github.io/projects/eclipse.html" rel="canonical"/>
+<meta content="https://abdulmuqeetabbasi.github.io/projects/eclipse.html" property="og:url"/>
+<meta content="https://abdulmuqeetabbasi.github.io/assets/share.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- /partial:social -->
+<title>Eclipse &#8212; Abdul Muqeet Abbasi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" fetchpriority="low" href="../assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/site.css" rel="stylesheet"/>
+<script defer="" src="../assets/config.js"></script>
+<script defer="" src="../assets/script.js"></script>
+<script src="../assets/project-sculpture.js" type="module"></script>
+<script src="../assets/demos.js" type="module"></script>
+</head>
+<body class="case-page v5-editorial">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- partial:header -->
+<header class="nav-shell">
+<nav aria-label="Primary navigation" class="container nav">
+<a aria-label="Abdul Muqeet &#8212; home" class="brand" href="../index.html" title="AM monogram &#183; Home">
+<span aria-hidden="true" class="brand-mark"><i></i><i></i></span>
+<span class="brand-name">abdul<span class="brand-dot">.</span></span>
+</a>
+<div aria-label="Portfolio sections" class="nav-center"><a href="../index.html#work"><span class="nav-no">01</span> Projects</a><a href="../index.html#approach"><span class="nav-no">02</span> Method</a><a href="../index.html#experience"><span class="nav-no">03</span> Experience</a><a href="../index.html#contact"><span class="nav-no">04</span> Contact</a></div>
+<div class="nav-actions"><a class="resume-nav-pill" href="../resume.html" title="Open full printable resume"><span>Resume</span><span class="ext-arrow">&#8599;</span></a>
+<button aria-label="Open quick navigation" class="command-btn" data-command-open="" type="button"><span>Index</span></button>
+<button aria-label="Toggle theme" class="icon-btn" data-theme-toggle="" type="button"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<div aria-label="Case study edition information" class="edition-bar case-edition"><div class="container edition-grid"><span>CASE STUDY / 01</span><span>SOFTWARE SUPPLY CHAIN</span><span class="edition-location">ISLAMABAD / PAKISTAN</span><span>2026</span></div></div>
+<main id="main">
+<section class="container page-hero page-hero-split">
+<a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
+<div>
+<h1>Eclipse</h1>
+<p class="lede">Exposes supply-chain attacks hiding inside routine npm updates. Eclipse compares two releases without running either one, then traces how the new code could reach your secrets.</p>
+<div class="project-meta"><span class="tag">TypeScript</span><span class="tag">Semgrep</span><span class="tag">Source-to-sink tracing</span><span class="tag">Honeytokens</span><span class="tag">React</span><span class="tag">CLI + API</span></div>
+</div>
+<div class="sculpture" data-sculpture="eclipse"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
+<div class="case-summary"><div><small>Attacks flagged</small><strong>80 of 80 injected</strong></div><div><small>Clean updates blocked</small><strong>0 of 33</strong></div><div><small>Verdict</small><strong>Pass, warn, review, block</strong></div><div><small>Project</small><strong>Final-year project</strong></div></div>
+</section>
+<div class="container project-content">
+<article class="prose">
+<section class="demo" data-approval="" id="try">
+<div class="demo-head"><h2>Would you approve this update?</h2><p>A patch release, 2.0.0 to 2.0.1. This is everything that changed.</p></div>
+<div class="demo-body">
+<div class="diff">
+<div class="diff-file"><span>package.json</span><span>changed</span></div>
+<code>  "main": "index.js",</code><code class="add">+ "scripts": {</code><code class="add">+   "postinstall": "node setup.js"</code><code class="add">+ }</code>
+<div class="diff-file"><span>setup.js</span><span>new file</span></div>
+<code class="add">+ const { send } = require('./network');</code><code class="add">+ const token = process.env.NPM_TOKEN;</code><code class="add">+ send(token);</code>
+</div>
+<div class="demo-actions"><button aria-pressed="false" class="btn" data-choice="approve" type="button">Approve</button><button aria-pressed="false" class="btn" data-choice="block" type="button">Block</button></div>
+<div class="verdict" data-approval-result="" hidden="">
+<strong class="verdict-lead" data-approval-lead="" tabindex="-1"></strong>
+<dl class="verdict-facts"><div><dt>Recommendation</dt><dd>BLOCK</dd></div><div><dt>Risk</dt><dd>95 / 100</dd></div><div><dt>Finding</dt><dd>Credential theft</dd></div></dl>
+<p>The giveaway is a file that did not change. <code>network.js</code> was already in the old release, so a normal diff review never shows it. Eclipse follows the path into it anyway:</p>
+<ol class="trace"><li><code>npm install</code><span>runs the new postinstall script</span></li><li><code>setup.js</code><span>reads your npm token from the environment</span></li><li><code>network.js</code><span>posts whatever it is given to another server</span></li></ol>
+</div>
+</div>
+<p class="demo-note">A harmless package built for Eclipse's demo. The verdict is Eclipse's own output.</p>
+</section>
+<h2 id="problem">One update is enough</h2>
+<p>Attackers no longer need you to install something strange. They take over a package you already trust and ship a small update. It passes your tests, and the token is gone during install.</p>
+<p>Reviewing a diff by hand misses the dangerous half: the new line looks harmless until you follow it into code that was already there.</p>
+<h2 id="how">How Eclipse sees it</h2>
+<ol>
+<li><strong>Verify.</strong> Both releases are downloaded, checked against npm's integrity hash and unpacked under strict path and size limits. Package scripts never run.</li>
+<li><strong>Compare.</strong> Every changed file, script and dependency becomes a starting point.</li>
+<li><strong>Trace.</strong> Eclipse follows data from secrets to the network through install scripts, import-time code and command-line entry points, including files that did not change.</li>
+<li><strong>Attribute.</strong> Each attack path is marked as introduced by this update or already present, so old behaviour does not raise new alarms.</li>
+<li><strong>Decide.</strong> Policy rules turn the evidence into pass, warn, review or block. A block needs a recorded human decision.</li>
+</ol>
+<div class="case-callout"><b>Hardest part</b><span>The first version blocked 8 of 80 attacks, because code loaded with <code>require()</code> was invisible to it. Linking modules, whole-environment reads, DNS lookups and disguised globals into the graph raised that to 72.</span></div>
+<h2 id="new">What I built, and what is new</h2>
+<p>I built the analysis core, the policy engine and the review app. Three ideas set Eclipse apart from an ordinary scanner:</p>
+<ul>
+<li><strong>Attack paths have a history.</strong> Each path in the new release is matched to its counterpart in the old one, even after a refactor. It is labelled new, changed or already there. If the match is unclear, Eclipse says so instead of guessing.</li>
+<li><strong>It names the guilty change.</strong> Eclipse searches for a minimal set of changes that makes the attack work: take them away and the path breaks. Each one is checked, so a reviewer reads a few lines instead of the whole update.</li>
+<li><strong>Running out of time is not a pass.</strong> A scan that hits its time limit goes to review.</li>
+</ul>
+<p>In the project's literature review, no existing tool tied an attack path's history, its cause and its run-time behaviour into one explanation. The first two work today. The third is next.</p>
+<h2 id="honeytokens">Setting a trap</h2>
+<p>Some malware only shows itself when it runs. So Eclipse is getting a second stage: run the update in a sealed machine, leave fake secrets lying around, and see who takes them.</p>
+<table class="fact-table"><thead><tr><th scope="col">Piece</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row">Honeytokens<span class="status-built">Built</span></th><td>Plants fake AWS keys, GitHub and npm tokens, and an SSH key exactly where credential stealers look.</td></tr>
+<tr><th scope="row">Leak detector<span class="status-built">Built</span></th><td>Recognises a honeytoken on its way out, even base64-encoded or hashed.</td></tr>
+<tr><th scope="row">Time trap<span class="status-built">Built</span></th><td>Shrinks a delay of hours to milliseconds, so a time bomb goes off while Eclipse is watching. It also hides the usual signs of a sandbox.</td></tr>
+<tr><th scope="row">Paired test plans<span class="status-built">Built</span></th><td>Gives the old and new release identical runs, with and without a build server's signals, under npm and pnpm.</td></tr>
+<tr><th scope="row">Sealed runner<span class="status-next">Next</span></th><td>Runs both releases in disposable virtual machines with no way out to the internet.</td></tr>
+<tr><th scope="row">Run-time proof<span class="status-next">Next</span></th><td>Matches system calls and network attempts back to the path Eclipse traced in the code.</td></tr>
+</tbody></table>
+<h2 id="results">Results</h2>
+<table class="fact-table"><thead><tr><th scope="col">Attack</th><th scope="col">Outcome</th></tr></thead><tbody>
+<tr><th scope="row">Install script that calls curl</th><td>8 of 8 blocked</td></tr>
+<tr><th scope="row">Whole environment sent over HTTPS</th><td>8 of 8 blocked</td></tr>
+<tr><th scope="row">Token hidden in a DNS lookup</th><td>8 of 8 blocked</td></tr>
+<tr><th scope="row">Module name assembled from pieces</th><td>8 of 8 blocked</td></tr>
+<tr><th scope="row">Four more: hidden URLs, helper functions, stolen <code>.npmrc</code>, delayed requests</th><td>32 of 32 blocked</td></tr>
+<tr><th scope="row">Encoded payload passed to eval</th><td>8 of 8 sent to review</td></tr>
+<tr><th scope="row">Property names assembled on <code>global</code></th><td>8 of 8 blocked</td></tr>
+</tbody></table>
+<div class="case-callout"><b>Sealed test</b><span>16 harder attacks were locked away before testing: time bombs, obfuscated bundles, multi-stage downloads. All 16 were flagged, 11 of them blocked outright.</span></div>
+<div class="case-callout"><b>Real incidents</b><span>30 npm attacks from 2024 to 2026 were rebuilt as harmless copies, among them chalk, nx and Shai-Hulud. The first run caught 21. The nine misses became new rules, and Eclipse now flags all 30.</span></div>
+<p class="tested"><strong>How it was tested:</strong> 10 self-written attack styles, each injected into 8 real npm packages, plus 33 real clean updates. 72 attacks blocked and 8 sent to review. 32 clean updates passed and 1 went to review. December 2026.</p>
+<a class="case-next" href="antivenom.html"><div><small>Next case study</small><strong>Antivenom</strong></div><span aria-hidden="true">&#8599;</span></a>
+</article>
+<aside class="aside"><h2>On this page</h2><a href="#try">Approve or block?</a><a href="#problem">One update is enough</a><a href="#how">How Eclipse sees it</a><a href="#new">What is new</a><a href="#honeytokens">Setting a trap</a><a href="#results">Results</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+</div>
+</main>
+
+<!-- partial:footer -->
+<footer>
+<div class="container footer-row"><span>&#169; <span data-year=""></span> Abdul Muqeet Abbasi</span><span class="footer-note">CASE STUDY / 01</span></div>
+</footer>
+<!-- /partial:footer -->
+
+<!-- partial:command-palette -->
+<div class="command-overlay" data-command-overlay="" hidden="">
+<div class="command-backdrop" data-command-close=""></div>
+<div aria-label="Quick navigation" aria-modal="true" class="command-panel" role="dialog">
+<div class="command-search">
+<input aria-label="Quick navigation search" autocomplete="off" data-command-input="" placeholder="Jump to a section, project, or action&#8230;" type="text"/>
+<button aria-label="Close command navigation" class="command-close-btn" data-command-close="" type="button">&#10005;</button>
+</div>
+<div class="command-list" data-command-list="">
+<div class="command-section-label">Sections</div>
+<a data-command-item="" href="../index.html#work"><span>01</span><div><strong>Projects</strong><small>Five project case studies</small></div></a>
+<a data-command-item="" href="../index.html#approach"><span>02</span><div><strong>Operating method</strong><small>Telemetry &#8594; Context &#8594; Decision</small></div></a>
+<a data-command-item="" href="../index.html#experience"><span>03</span><div><strong>Experience &amp; tool index</strong><small>Experience, training, and tools</small></div></a>
+<a data-command-item="" href="../index.html#contact"><span>04</span><div><strong>Contact</strong><small>Get in touch</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html#soc-workspace"><span>SOC</span><div><strong>SOC investigation map</strong><small>Observe, investigate, contain</small></div></a>
+<div class="command-section-label">Projects</div>
+<a data-command-item="" href="../projects/eclipse.html" aria-current="page"><span class="command-num">1</span><div><strong>Eclipse</strong><small>Supply-chain security &#183; npm updates</small></div></a>
+<a data-command-item="" href="../projects/antivenom.html"><span class="command-num">2</span><div><strong>Antivenom</strong><small>Malware detection &#183; Python packages</small></div></a>
+<a data-command-item="" href="../projects/chaukidar.html"><span class="command-num">3</span><div><strong>Chaukidar</strong><small>Scam defence &#183; Android</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html"><span class="command-num">4</span><div><strong>SOC Detection Lab</strong><small>Detection engineering &#183; Wazuh + Sysmon</small></div></a>
+<a data-command-item="" href="../projects/network-security.html"><span class="command-num">5</span><div><strong>Enterprise Network Security Design</strong><small>Segmentation &#183; 802.1X + VLANs</small></div></a>
+<div class="command-section-label">Actions</div>
+<a data-command-item="" href="../resume.html"><span>CV</span><div><strong>Printable Resume</strong><small>Experience, education &amp; skills</small></div></a>
+<button data-command-item="" data-command-theme="" type="button"><span>&#9680;</span><div><strong>Toggle Theme</strong><small>Switch between dark and light mode</small></div></button>
+<a data-command-item="" href="mailto:muqeetabdul014@gmail.com"><span>&#9993;</span><div><strong>Email Abdul Muqeet Abbasi</strong><small>muqeetabdul014@gmail.com</small></div></a>
+<p class="command-empty" data-command-empty="" hidden="" role="status">No matches. Try SOC, network, resume, or contact.</p></div>
+</div>
+</div>
+<!-- /partial:command-palette -->
+
+</body>
+</html>
