@@ -16,7 +16,8 @@ async function start(root) {
   try {
     const [xml, data] = await Promise.all([load('office-powershell.xml', 'text'), load('test-events.json', 'json')]);
     rules = readRules(xml);
-    events = data.events.filter(item => item.next);
+    const only = root.dataset.only?.split(' ');
+    events = data.events.filter(item => item.next && (!only || only.includes(item.id)));
   } catch {
     picker.textContent = 'The rules could not load. Reload the page to try again.';
     return;

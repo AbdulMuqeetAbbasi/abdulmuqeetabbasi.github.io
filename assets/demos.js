@@ -1,4 +1,4 @@
-/** Case-study demos: "Approve this update?" (Eclipse) and "Try to scam it" (Chaukidar). */
+/** Demos: "Approve this update?" (Eclipse), and the scam checker on the Chaukidar page and the homepage. */
 const approval = document.querySelector('[data-approval]');
 if (approval) {
   const result = approval.querySelector('[data-approval-result]');
@@ -19,7 +19,7 @@ function startScamCheck(root) {
   const form = root.querySelector('form'), input = root.querySelector('textarea');
   const output = root.querySelector('[data-scam-output]'), title = root.querySelector('[data-scam-title]');
   const quote = root.querySelector('[data-scam-quote]'), list = root.querySelector('[data-scam-reasons]');
-  const submit = form.querySelector('[type="submit"]');
+  const submit = form.querySelector('[type="submit"]'), beaten = root.querySelector('[data-scam-beaten]');
   const headings = { scam: 'Scam. Blocked.', suspicious: 'Suspicious. Warned.', safe: 'Nothing found. It gets through.' };
   let engine, latest = 0;
 
@@ -57,12 +57,13 @@ function startScamCheck(root) {
       if (run !== latest) return;
       output.hidden = false; output.dataset.verdict = 'error';
       title.textContent = 'The checker could not load. Reload the page to try again.';
-      quote.replaceChildren(); list.replaceChildren();
+      quote.replaceChildren(); list.replaceChildren(); if (beaten) beaten.hidden = true;
     } finally { if (run === latest) submit.disabled = false; }
   }
   function show(text, { verdict, reasons }) {
     output.hidden = false; output.dataset.verdict = verdict;
     title.textContent = headings[verdict];
+    if (beaten) beaten.hidden = verdict !== 'safe';
     const flagged = verdict === 'safe' ? [] : reasons;
     list.replaceChildren(...flagged.map(reason => {
       const item = document.createElement('li'); item.textContent = reason.text; return item;
