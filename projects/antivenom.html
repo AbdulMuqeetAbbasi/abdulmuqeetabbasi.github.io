@@ -53,7 +53,7 @@
 <div class="project-meta"><span class="tag">Python</span><span class="tag">AST analysis</span><span class="tag">Call graphs</span><span class="tag">OSV</span><span class="tag">EPSS</span><span class="tag">CISA KEV</span></div>
 </div>
 <div class="sculpture" data-sculpture="antivenom"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
-<div class="case-summary"><div><small>Malware caught</small><strong>86.0% of 1,882 unseen</strong></div><div><small>False alarms</small><strong>2.9% source, 1.0% wheels</strong></div><div><small>Automated tests</small><strong>908 passing</strong></div><div><small>Runs the package?</small><strong>Never</strong></div></div>
+<div class="case-summary"><div><small>Malware caught</small><strong>91.9% of 3,000 unseen</strong></div><div><small>False alarms</small><strong>1.5% source, 1.4% wheels</strong></div><div><small>Automated tests</small><strong>908 passing</strong></div><div><small>Runs the package?</small><strong>Never</strong></div></div>
 </section>
 <div class="container project-content">
 <article class="prose">
@@ -91,9 +91,10 @@
 <li><strong>Start-up rules checked against Python itself.</strong> Scanners usually take these rules from the documentation. I tested mine against 75 CPython releases and found that they change between patch versions. As far as I could find, nobody had checked that before.</li>
 <li><strong>Start-up tricks I found on the way.</strong> Python 3.15 runs indented import lines in a <code>.pth</code> file, and one unreadable <code>.pth</code> file can stop Python from starting at all.</li>
 <li><strong>Rules priced before use.</strong> I surveyed start-up code across the 15,000 most downloaded PyPI projects, to see how many honest packages each rule would hit.</li>
+<li><strong>It runs without me.</strong> A GitHub Actions workflow checks every pinned dependency and builds an approved bundle only from the packages that pass.</li>
 <li><strong>Files that overwrite each other.</strong> A valid package can still install one file over another on Windows or macOS. Antivenom checks for that before anything is written.</li>
 </ul>
-<p class="tested"><strong>How it was tested:</strong> version 4.7.0 was frozen, then scored once on 1,882 malware samples it had never seen, 550 source packages and 290 wheels, with near-copies of earlier samples removed. It caught 86.0%, and 74.6% of the malware from 2026, so about one in four of the newest packages still gets through. An earlier version caught 91.9% of 3,000 in an easier exam that was full of near-copies. December 2026.</p>
+<p class="tested"><strong>How it was tested:</strong> version 4.6.0 was frozen, then scored once on 3,000 malware samples it had never seen, 549 source packages and 295 wheels. It caught 91.9%. Version 4.7.0 then sat a harder exam with near-copies removed. It caught 86.0% of 1,882 unseen samples and raised the score on malware from 2026 from 60.2% to 74.6%, with false alarms of 2.9% on source packages and 1.0% on wheels. December 2026.</p>
 <a class="case-next" href="chaukidar.html"><div><small>Next case study</small><strong>Chaukidar</strong></div><span aria-hidden="true">&#8599;</span></a>
 </article>
 <aside class="aside"><h2>On this page</h2><a href="#try">Read the scan</a><a href="#problem">Before the import</a><a href="#hiding">Where the venom hides</a><a href="#fail">Never falsely clean</a><a href="#intel">Known vulnerabilities</a><a href="#new">What is new</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>

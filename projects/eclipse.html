@@ -50,7 +50,7 @@
 <div>
 <h1>Eclipse</h1>
 <p class="lede">Exposes supply-chain attacks hiding inside routine npm updates. Eclipse compares two releases without running either one, then traces how the new code could reach your secrets.</p>
-<div class="project-meta"><span class="tag">TypeScript</span><span class="tag">Semgrep</span><span class="tag">Source-to-sink tracing</span><span class="tag">Honeytokens</span><span class="tag">React</span><span class="tag">CLI + API</span></div>
+<div class="project-meta"><span class="tag">TypeScript</span><span class="tag">Semgrep</span><span class="tag">Source-to-sink tracing</span><span class="tag">Honeytokens</span><span class="tag">MCP servers</span><span class="tag">React</span><span class="tag">CLI + API</span></div>
 </div>
 <div class="sculpture" data-sculpture="eclipse"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
 <div class="case-summary"><div><small>Attacks flagged</small><strong>80 of 80 injected</strong></div><div><small>Clean updates blocked</small><strong>0 of 33</strong></div><div><small>Verdict</small><strong>Pass, warn, review, block</strong></div><div><small>Project</small><strong>Final-year project</strong></div></div>
@@ -106,6 +106,9 @@
 <tr><th scope="row">Sealed runner<span class="status-next">Next</span></th><td>Runs both releases in disposable virtual machines with no way out to the internet.</td></tr>
 <tr><th scope="row">Run-time proof<span class="status-next">Next</span></th><td>Matches system calls and network attempts back to the path Eclipse traced in the code.</td></tr>
 </tbody></table>
+<h2 id="agents">AI agents install code too</h2>
+<p>AI coding agents run on your own computer, with your permissions. Many of their tools come from MCP servers, and those are often ordinary npm packages. Protecting the packages, extensions and models that agents use is now called agentic endpoint security.</p>
+<p>Eclipse covers the package part. It caught the command-injection flaws in two real MCP servers, <code>node-code-sandbox-mcp</code> 1.2.0 and <code>@cyanheads/git-mcp-server</code> 2.1.4, where input from the agent reached a shell. Both flaws were already public, so this was a test against known answers. It confirmed no such path in the fixed versions.</p>
 <h2 id="results">Results</h2>
 <table class="fact-table"><thead><tr><th scope="col">Attack</th><th scope="col">Outcome</th></tr></thead><tbody>
 <tr><th scope="row">Install script that calls curl</th><td>8 of 8 blocked</td></tr>
@@ -121,7 +124,7 @@
 <p class="tested"><strong>How it was tested:</strong> 10 self-written attack styles, each injected into 8 real npm packages, plus 33 real clean updates. 72 attacks blocked and 8 sent to review. 32 clean updates passed and 1 went to review. December 2026.</p>
 <a class="case-next" href="antivenom.html"><div><small>Next case study</small><strong>Antivenom</strong></div><span aria-hidden="true">&#8599;</span></a>
 </article>
-<aside class="aside"><h2>On this page</h2><a href="#try">Approve or block?</a><a href="#problem">One update is enough</a><a href="#how">How Eclipse sees it</a><a href="#new">What is new</a><a href="#honeytokens">Setting a trap</a><a href="#results">Results</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+<aside class="aside"><h2>On this page</h2><a href="#try">Approve or block?</a><a href="#problem">One update is enough</a><a href="#how">How Eclipse sees it</a><a href="#new">What is new</a><a href="#honeytokens">Setting a trap</a><a href="#agents">AI agents</a><a href="#results">Results</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
 </div>
 </main>
 
