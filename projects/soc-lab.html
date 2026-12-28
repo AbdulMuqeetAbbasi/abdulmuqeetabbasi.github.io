@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Wazuh rules that catch Office macros launching PowerShell, run in Wazuh 4.14.1 on 16 Sysmon events and tied to a triage path." name="description"/>
+<meta content="Wazuh rules tested on Office macros and on a full recorded attack: false alarms cut from 2,007 to 6, the attack noticed at 23 of 27 steps." name="description"/>
 <meta content="#0e1014" name="theme-color"/>
 <meta content="SOC Detection Lab &#8212; Abdul Muqeet Abbasi" property="og:title"/>
-<meta content="Wazuh rules that catch Office macros launching PowerShell, run in Wazuh 4.14.1 on 16 Sysmon events and tied to a triage path." property="og:description"/>
+<meta content="Wazuh rules tested on Office macros and on a full recorded attack: false alarms cut from 2,007 to 6, the attack noticed at 23 of 27 steps." property="og:description"/>
 <meta content="article" property="og:type"/>
 <!-- partial:social -->
 <link href="https://abdulmuqeetabbasi.github.io/projects/soc-lab.html" rel="canonical"/>
@@ -50,11 +50,11 @@
 <a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
 <div>
 <h1>SOC Detection Lab</h1>
-<p class="lede">Catches an Office macro at the first process it starts. Word launches PowerShell, Sysmon records it, three Wazuh rules rank it, and a triage path settles it.</p>
+<p class="lede">Catches an Office macro at the first process it starts. Word launches PowerShell, Sysmon records it, three Wazuh rules rank it, and a triage path settles it. Then the lab takes on a whole recorded attack.</p>
 <div class="project-meta"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">Windows</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">PCRE2</span></div>
 </div>
 <div class="sculpture" data-sculpture="soc-lab"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
-<div class="case-summary"><div><small>Wazuh 4.14.1 run</small><strong>16 of 16 events</strong></div><div><small>Wazuh rules</small><strong>3, ranked by severity</strong></div><div><small>Source</small><strong>Sysmon Event ID 1</strong></div><div><small>ATT&amp;CK</small><strong>T1059.001, T1204.002, T1027, T1105</strong></div></div>
+<div class="case-summary"><div><small>Macro rules</small><strong>16 of 16 events judged correctly</strong></div><div><small>Recorded attack</small><strong>23 of 27 steps noticed, up from 13</strong></div><div><small>False alarms</small><strong>2,007 cut to 6</strong></div><div><small>Unseen attack</small><strong>94% fewer false alarms, no extra steps</strong></div></div>
 </section>
 <div class="container soc-example-section"><section aria-labelledby="soc-heading" class="soc-workspace" data-soc-app="" id="soc-workspace">
 <div class="soc-heading"><div><h2 id="soc-heading">From endpoint event<br/><em>to analyst review.</em></h2></div><p>Follow a simulated PowerShell event through Wazuh, then compare application access before and after containment.</p></div>
@@ -166,9 +166,24 @@
   }
 }</code></pre>
 <p class="tested"><strong>How it was tested:</strong> 16 sample Sysmon events, 8 that should alert and 8 that should not, were replayed through a Wazuh 4.14.1 server with its standard rules loaded. It raised exactly 8 alerts. December 2026. <a download="" href="../assets/soc-rules/wazuh-results.json">All 8 alerts</a> as Wazuh recorded them.</p>
+<h2 id="attack">A whole attack</h2>
+<p>One macro is one trick. So I replayed a public recording of a staged attack through the same Wazuh version: the first day of MITRE's APT29 exercise, 196,081 events in 33 minutes, from the first click to stolen files.</p>
+<figure class="evidence-plate">
+<figcaption><b>Every dot is a high-priority alarm</b><span>Yellow: the attack. Grey: normal Windows activity.</span></figcaption>
+<img alt="Two groups of dots. Wazuh alone: 2,099 alarms, mostly grey, 92 of them about the attack. With my rules: 105 alarms, almost all yellow, 99 of them about the attack." height="313" loading="lazy" src="../assets/soc-rules/attack-alerts.svg" width="1200"/>
+<p class="evidence-note">Left, Wazuh alone: 2,099 alarms, 92 about the attack. Right, with my rules: 105 alarms, 99 about the attack.</p>
+</figure>
+<p>Wazuh did raise the alarm in the first second. The trouble was the 2,007 others about normal Windows activity. My rules quiet those and add alerts for steps it had missed.</p>
+<table class="fact-table"><thead><tr><th scope="col">Recorded attack</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">First attack, used to write the rules</th><td>False alarms: 2,007 down to 6. Steps noticed: 13 up to 23, of 27.</td></tr>
+<tr><th scope="row">Second attack, not seen before</th><td>False alarms: 5,848 down to 379. Steps noticed: 8 before, 8 after, of 25.</td></tr>
+</tbody></table>
+<div class="case-callout"><b>The fair test</b><span>Doing well on the attack I studied proves little, so I froze the rules and ran a second one. The noise dropped again, but they noticed nothing extra, because this attacker used other tools. I kept that score public and wrote new rules that look for habits, not tools. They reach 17 of 25, which no longer counts as unseen.</span></div>
+<p>The investigation came down to one detail. Two computers raised the same password theft alarm, and only one was real: a new thread inside LSASS, the Windows process that guards passwords, gave it away. <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/investigation" rel="noopener noreferrer" target="_blank">Read the investigation</a>, the <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/playbooks" rel="noopener noreferrer" target="_blank">playbooks</a> or <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab" rel="noopener noreferrer" target="_blank">all the rules and tests</a>.</p>
+<p class="tested"><strong>How it was tested:</strong> both recordings come from the public OTRF Security-Datasets. GitHub replays them after every rule change and fails if a published number differs. December 2026.</p>
 <a class="case-next" href="network-security.html"><div><small>Next case study</small><strong>Enterprise Network Security Design</strong></div><span aria-hidden="true">&#8599;</span></a>
 </article>
-<aside class="aside"><h2>On this page</h2><a href="#soc-workspace">Investigation map</a><a href="#event">The event</a><a href="#rule">The rules</a><a href="#try">Fire the rules</a><a href="#triage">The decision</a><a href="#proof">Results</a><a href="#alert">The alert</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+<aside class="aside"><h2>On this page</h2><a href="#soc-workspace">Investigation map</a><a href="#event">The event</a><a href="#rule">The rules</a><a href="#try">Fire the rules</a><a href="#triage">The decision</a><a href="#proof">Results</a><a href="#alert">The alert</a><a href="#attack">A whole attack</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
 </div>
 </main>
 
