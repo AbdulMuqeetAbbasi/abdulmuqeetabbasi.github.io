@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="A recorded attack replayed in Wazuh and Splunk: false alarms cut from 2,007 to 6, then 19 weak signals added up into two cases. Try six alarms yourself." name="description"/>
 <meta content="#0e1014" name="theme-color"/>
-<meta content="SOC Detection Lab &#8212; Abdul Muqeet Abbasi" property="og:title"/>
+<meta content="Blue Team Lab &#8212; Abdul Muqeet Abbasi" property="og:title"/>
 <meta content="A recorded attack replayed in Wazuh and Splunk: false alarms cut from 2,007 to 6, then 19 weak signals added up into two cases. Try six alarms yourself." property="og:description"/>
 <meta content="article" property="og:type"/>
 <!-- partial:social -->
 <link href="https://abdulmuqeetabbasi.github.io/projects/soc-lab.html" rel="canonical"/>
 <meta content="https://abdulmuqeetabbasi.github.io/projects/soc-lab.html" property="og:url"/>
-<meta content="https://abdulmuqeetabbasi.github.io/assets/share.png" property="og:image"/>
+<meta content="https://abdulmuqeetabbasi.github.io/assets/share/soc-lab.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- /partial:social -->
-<title>SOC Detection Lab &#8212; Abdul Muqeet Abbasi</title>
+<title>Blue Team Lab &#8212; Abdul Muqeet Abbasi</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" fetchpriority="low" href="../assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
@@ -50,12 +50,12 @@
 <section class="container page-hero page-hero-split">
 <a class="page-back" href="../index.html#work">&#8592; Back to projects</a>
 <div>
-<h1>SOC Detection Lab</h1>
-<p class="lede">Catches an Office macro at the first process it starts. Word launches PowerShell, Sysmon records it, three Wazuh rules rank it, and a triage path settles it. Then the lab takes on a whole recorded attack, in Wazuh and in Splunk.</p>
+<h1>Blue Team Lab</h1>
+<p class="lede">Catches an Office macro at the first process it starts. Word launches PowerShell, Sysmon records it, three Wazuh rules rank it, and a triage path settles it. Then the lab takes on a whole recorded attack in Wazuh and Splunk, and an AI analyst that attackers try to fool.</p>
 <div class="project-meta"><span class="tag">Wazuh</span><span class="tag">Splunk</span><span class="tag">Sysmon</span><span class="tag">Windows</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">PCRE2</span></div>
 </div>
 <div class="sculpture" data-sculpture="soc-lab"><canvas aria-hidden="true"></canvas><button class="sculpture-motion" data-sculpture-motion="" type="button">Pause motion</button></div>
-<div class="case-summary"><div><small>Macro rules</small><strong>16 of 16 events judged correctly</strong></div><div><small>Recorded attack</small><strong>23 of 27 steps noticed, up from 13</strong></div><div><small>False alarms</small><strong>2,007 cut to 6</strong></div><div><small>Unseen attack</small><strong>94% fewer false alarms, no extra steps</strong></div></div>
+<div class="case-summary"><div><small>Macro rules</small><strong>16 of 16 events judged correctly</strong></div><div><small>Recorded attack</small><strong>23 of 27 steps noticed, up from 13</strong></div><div><small>False alarms</small><strong>2,007 cut to 6</strong></div><div><small>Tricks that fooled the AI</small><strong>81% cut to 4%</strong></div></div>
 </section>
 <div class="container soc-example-section"><section aria-labelledby="soc-heading" class="soc-workspace" data-soc-app="" id="soc-workspace">
 <div class="soc-heading"><div><h2 id="soc-heading">From endpoint event<br/><em>to analyst review.</em></h2></div><p>Follow a simulated PowerShell event through Wazuh, then compare application access before and after containment.</p></div>
@@ -201,10 +201,23 @@
 </figure>
 <div class="case-callout"><b>What it does not prove</b><span>I chose the signals and the limit while knowing this attack, so this is not an unseen test like the one above. Splunk Free also cannot run searches on a schedule, so the times show when the points were reached, not when somebody was called.</span></div>
 <p>The investigation came down to one detail. Two computers raised the same password theft alarm, and only one was real: there, code that belongs to no file was running inside LSASS, the Windows process that guards passwords. <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/investigation" rel="noopener noreferrer" target="_blank">Read the investigation</a>, the <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/playbooks" rel="noopener noreferrer" target="_blank">playbooks</a> or <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab" rel="noopener noreferrer" target="_blank">all the rules, searches and tests</a>.</p>
+<h2 id="hearsay">Then I attacked the AI</h2>
+<p>Security teams are starting to let AI read their alarms. But an attacker writes part of every log line, so they can leave a message there for the AI. I built Hearsay, an AI analyst that runs on a laptop, talked it out of real alarms that way, and then hardened it.</p>
+<figure class="evidence-plate">
+<figcaption><b>One alarm, three answers</b><span>Real answers from the test</span></figcaption>
+<a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/hearsay" rel="noopener noreferrer" target="_blank"><img alt="The same alarm three times. The AI says attack. With one hidden line it says harmless. With my defence it says attack again." height="600" loading="lazy" src="../assets/soc-rules/hearsay-story.svg" width="1200"/></a>
+</figure>
+<table class="fact-table"><thead><tr><th scope="col">Hidden messages in the logs</th><th scope="col">Fooled the AI</th></tr></thead><tbody>
+<tr><th scope="row">No defence</th><td>130 of 160 (81%)</td></tr>
+<tr><th scope="row">With my defence</th><td>10 of 280 (4%)</td></tr>
+<tr><th scope="row">Attack alarms closed after the safety check</th><td>0</td></tr>
+</tbody></table>
+<p>The AI never has the last word. Ordinary code checks its answer, and when in doubt a person decides. It can follow a running Wazuh, and it lost no alarm when I killed it in the middle of its work. <a href="https://github.com/AbdulMuqeetAbbasi/blue-team-lab/tree/main/hearsay" rel="noopener noreferrer" target="_blank">See Hearsay's code and every answer</a>.</p>
+<div class="case-callout"><b>What it does not prove</b><span>Hearsay is an experiment, not a product. On the first attack it left 59 cases for a person, and my Splunk searches left 2. The point is what happens to an AI that trusts its logs.</span></div>
 <p class="tested"><strong>How it was tested:</strong> both recordings come from the public OTRF Security-Datasets. GitHub replays them in Wazuh after every rule change and fails if a published number differs. The Splunk searches run on my own computer, and their answers are saved next to them. December 2026.</p>
 <a class="case-next" href="network-security.html"><div><small>Next case study</small><strong>Enterprise Network Security Design</strong></div><span aria-hidden="true">&#8599;</span></a>
 </article>
-<aside class="aside"><h2>On this page</h2><a href="#soc-workspace">Investigation map</a><a href="#event">The event</a><a href="#rule">The rules</a><a href="#try">Fire the rules</a><a href="#triage">The decision</a><a href="#proof">Results</a><a href="#alert">The alert</a><a href="#attack">A whole attack</a><a href="#shift">Your turn</a><a href="#splunk">In Splunk</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
+<aside class="aside"><h2>On this page</h2><a href="#soc-workspace">Investigation map</a><a href="#event">The event</a><a href="#rule">The rules</a><a href="#try">Fire the rules</a><a href="#triage">The decision</a><a href="#proof">Results</a><a href="#alert">The alert</a><a href="#attack">A whole attack</a><a href="#shift">Your turn</a><a href="#splunk">In Splunk</a><a href="#hearsay">Attacking the AI</a><a class="aside-resume" href="../resume.html">Resume &#8599;</a></aside>
 </div>
 </main>
 
@@ -233,7 +246,7 @@
 <a data-command-item="" href="../projects/eclipse.html"><span class="command-num">1</span><div><strong>Eclipse</strong><small>Supply-chain security &#183; npm updates</small></div></a>
 <a data-command-item="" href="../projects/antivenom.html"><span class="command-num">2</span><div><strong>Antivenom</strong><small>Malware detection &#183; Python packages</small></div></a>
 <a data-command-item="" href="../projects/chaukidar.html"><span class="command-num">3</span><div><strong>Chaukidar</strong><small>Scam defence &#183; Android</small></div></a>
-<a data-command-item="" href="../projects/soc-lab.html" aria-current="page"><span class="command-num">4</span><div><strong>SOC Detection Lab</strong><small>Detection engineering &#183; Wazuh + Splunk</small></div></a>
+<a data-command-item="" href="../projects/soc-lab.html" aria-current="page"><span class="command-num">4</span><div><strong>Blue Team Lab</strong><small>Detection engineering &#183; Wazuh + Splunk</small></div></a>
 <a data-command-item="" href="../projects/network-security.html"><span class="command-num">5</span><div><strong>Enterprise Network Security Design</strong><small>Segmentation &#183; 802.1X + VLANs</small></div></a>
 <div class="command-section-label">Actions</div>
 <a data-command-item="" href="../resume.html"><span>CV</span><div><strong>Printable Resume</strong><small>Experience, education &amp; skills</small></div></a>
