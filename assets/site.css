@@ -103,6 +103,7 @@ main,section,article,aside,div{min-width:0}
 .work-main h3{font-size:clamp(1.6rem,2.4vw,2.5rem);margin-bottom:14px}
 .work-main p{font:400 1.0625rem/1.65 var(--editorial-serif);margin-bottom:18px;max-width:65ch}
 .tags,.project-meta{display:flex;flex-wrap:wrap;gap:6px}
+.project-actions{margin-top:20px}
 .tag,.project-badge{border:1px solid var(--line);padding:4px 7px;font:600 .75rem/1.4 var(--editorial-mono);color:var(--muted)}
 .project-badge{display:inline-block;color:var(--card-accent);border-color:var(--card-accent);margin-bottom:12px}
 .work-evidence{padding:8px 0 8px 24px;border-left:1px solid var(--line)}
