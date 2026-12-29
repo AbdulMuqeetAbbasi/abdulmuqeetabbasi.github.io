@@ -1,0 +1,47 @@
+{
+ "note": "Six real alarms from the recorded attack, with long texts shortened. time, computer, level and rule match attack-replay.json. record is the Windows event number.",
+ "rounds": [
+  {
+   "view": "before", "time": "02:55:56", "computer": "SCRANTON", "level": 15, "rule": 92064, "record": 346422,
+   "alarm": "Executed suspicious process with right to left override character in binary file",
+   "fields": {"File on disk": "C:\\ProgramData\\victim\\[hidden character]cod.3aka3.scr", "What the user sees": "rcs.3aka3.doc", "Started by": "explorer.exe, so somebody double-clicked it"},
+   "ask": "What is this?", "choices": ["The attack", "Normal Windows"], "answer": 0,
+   "why": "A hidden character turns the name around. It looks like a Word document, but .scr files are programs. This is the first click."
+  },
+  {
+   "view": "before", "time": "02:59:22", "computer": "SCRANTON", "level": 12, "rule": 92910, "record": 354121,
+   "alarm": "Explorer process was accessed by RuntimeBroker.exe, possible process injection",
+   "fields": {"Program": "C:\\Windows\\System32\\RuntimeBroker.exe", "Opened": "C:\\Windows\\explorer.exe", "Access asked for": "0x40", "Same alarm that half hour": "1,191 times"},
+   "ask": "What is this?", "choices": ["The attack", "Normal Windows"], "answer": 1,
+   "why": "RuntimeBroker is part of Windows, and it did not ask for the right to write into Explorer. This one habit made more than half of all the alarms."
+  },
+  {
+   "view": "before", "time": "03:05:16", "computer": "SCRANTON", "level": 12, "rule": 92403, "record": 364600,
+   "alarm": "LSASS process was accessed by powershell.exe, possible code injection for credential dumping",
+   "fields": {"Program": "powershell.exe", "What it did": "Started a thread inside LSASS, which guards the passwords", "The thread's code comes from": "no file, only memory"},
+   "ask": "Were passwords stolen here?", "choices": ["Yes", "No"], "answer": 0,
+   "why": "Somebody else's code is now running inside the program that guards passwords. Every account signed in on this computer counts as stolen."
+  },
+  {
+   "view": "after", "time": "03:09:29", "computer": "NASHUA", "level": 14, "rule": 100211, "record": 346761,
+   "alarm": "LSASS opened with full rights by in-memory code: check for password theft",
+   "fields": {"Program": "wsmprovhost.exe (remote PowerShell)", "Opened in the same second": "LSASS and 33 other programs", "Thread inside LSASS": "none"},
+   "ask": "Were passwords stolen here?", "choices": ["Yes", "No"], "answer": 1,
+   "why": "It is the attacker, but only listing the running programs, which opens each of them once. No code went into LSASS. Calling this a theft would send the clean-up to the wrong computer."
+  },
+  {
+   "view": "after", "time": "03:16:19", "computer": "NASHUA", "level": 12, "rule": 100225, "record": 353030,
+   "alarm": "Files packed into a password-protected archive by Rar.exe",
+   "fields": {"Program": "C:\\Windows\\Temp\\Rar.exe", "Started by": "powershell.exe", "Command": "Rar.exe a -hp[password] …\\Desktop\\working.zip …\\AppData\\Roaming\\working.zip"},
+   "ask": "What is this?", "choices": ["The attack", "Normal Windows"], "answer": 0,
+   "why": "WinRAR does not normally run from a temporary folder. The files are being locked so that nobody can see what is about to leave."
+  },
+  {
+   "view": "before", "time": "03:18:34", "computer": "SCRANTON", "level": 12, "rule": 92403, "record": 392243,
+   "alarm": "LSASS process was accessed by csrss.exe, possible code injection for credential dumping",
+   "fields": {"Program": "C:\\Windows\\System32\\csrss.exe", "What it did": "Started a thread inside LSASS and 92 other programs", "The thread's code comes from": "KERNELBASE.dll, part of Windows", "In the same minute": "The computer restarted"},
+   "ask": "Were passwords stolen here?", "choices": ["Yes", "No"], "answer": 1,
+   "why": "Same alarm as the real theft, but this is Windows closing programs before a restart. The code comes from Windows' own file. My own first report got this wrong, until I checked it in Splunk."
+  }
+ ]
+}
