@@ -58,8 +58,8 @@
 <div class="case-summary"><div><small>Macro rules</small><strong>16 of 16 events judged correctly</strong></div><div><small>Recorded attack</small><strong>23 of 27 steps noticed, up from 13</strong></div><div><small>False alarms</small><strong>2,007 cut to 6</strong></div><div><small>Tricks that fooled the AI</small><strong>81% cut to 4%</strong></div></div>
 </section>
 <div class="container soc-example-section"><section aria-labelledby="soc-heading" class="soc-workspace" data-soc-app="" id="soc-workspace">
-<div class="soc-heading"><div><h2 id="soc-heading">From endpoint event<br/><em>to analyst review.</em></h2></div><p>Follow a simulated PowerShell event through Wazuh, then compare application access before and after containment.</p></div>
-<div class="soc-controls"><div aria-label="Investigation stage" class="soc-stages" role="group"><button aria-pressed="true" data-soc-stage="observe" type="button"><span>01</span> Observe</button><button aria-pressed="false" data-soc-stage="investigate" type="button"><span>02</span> Investigate</button><button aria-pressed="false" data-soc-stage="contain" type="button"><span>03</span> Contain</button></div><span class="soc-lab-label">SIMULATED SCENARIO</span></div>
+<div class="soc-heading"><div><h2 id="soc-heading">From endpoint event<br/><em>to analyst review.</em></h2></div><p>Follow one PowerShell alert through Wazuh, then see what the computer can still reach once it&#8217;s contained.</p></div>
+<div class="soc-controls"><div aria-label="Investigation stage" class="soc-stages" role="group"><button aria-pressed="true" data-soc-stage="observe" type="button"><span>01</span> Observe</button><button aria-pressed="false" data-soc-stage="investigate" type="button"><span>02</span> Investigate</button><button aria-pressed="false" data-soc-stage="contain" type="button"><span>03</span> Contain</button></div><span class="soc-lab-label">INVESTIGATION WALKTHROUGH</span></div>
 <div class="soc-layout">
 <div class="soc-visual">
 <div class="soc-map" data-renderer="loading" data-stage="observe" id="soc-map">
@@ -76,7 +76,7 @@
 <div aria-atomic="true" aria-live="polite" class="soc-detail" id="soc-detail"><h4 id="soc-detail-title">WS-01 / User endpoint</h4><p id="soc-detail-copy">Sysmon events are collected by the Wazuh agent. Application access passes through the firewall.</p><dl id="soc-evidence"><div><dt>Source</dt><dd>Sysmon + Wazuh agent</dd></div><div><dt>Network</dt><dd>Application route allowed</dd></div><div><dt>Analyst action</dt><dd>Establish expected behavior</dd></div></dl><a href="#event" id="soc-case-link">See the event fields &#8594;</a></div>
 </aside>
 </div>
-<p class="soc-instruction">Select an asset or use the inspector. Drag the map to adjust the view. Containment here is a simulated firewall policy change; it does not operate on a real network.</p>
+<p class="soc-instruction">Select an asset or use the inspector. Drag the map to adjust the view. Contain cuts WS-01 off from the application on this map and keeps its Wazuh connection, so evidence keeps coming in.</p>
 </section></div>
 <div class="container project-content">
 <article class="prose">
@@ -94,7 +94,7 @@
 <section class="demo" data-soc-rules-demo="" id="try">
 <div class="demo-head"><h2>Fire the rules.</h2><p>Pick an event. The three rules decide, live in your browser.</p></div>
 <div class="demo-body">
-<div aria-label="Sample events" class="scam-samples" data-rule-events="" role="group"></div>
+<div aria-label="Sysmon events" class="scam-samples" data-rule-events="" role="group"></div>
 <div aria-live="polite" class="scam-output" data-rule-output="" hidden=""><strong data-rule-title=""></strong><p class="scam-quote" data-rule-detail=""></p><dl class="event-fields" data-rule-fields=""></dl><p data-rule-next=""></p></div>
 <noscript><p>This demo needs JavaScript. The rest of the page does not.</p></noscript>
 </div>
@@ -166,7 +166,7 @@
     }
   }
 }</code></pre>
-<p class="tested"><strong>How it was tested:</strong> 16 sample Sysmon events, 8 that should alert and 8 that should not, were replayed through a Wazuh 4.14.1 server with its standard rules loaded. It raised exactly 8 alerts. December 2026. <a download="" href="../assets/soc-rules/wazuh-results.json">All 8 alerts</a> as Wazuh recorded them.</p>
+<p class="tested"><strong>How it was tested:</strong> 16 Sysmon test events, 8 that should alert and 8 that should not, were replayed through a Wazuh 4.14.1 server with its standard rules loaded. It raised exactly 8 alerts. December 2026. <a download="" href="../assets/soc-rules/wazuh-results.json">All 8 alerts</a> as Wazuh recorded them.</p>
 <h2 id="attack">A whole attack</h2>
 <p>One macro is one trick. So I replayed a public recording of a staged attack through the same Wazuh version: the first day of MITRE's APT29 exercise, 196,081 events in 33 minutes, from the first click to stolen files.</p>
 <section class="demo" data-attack-replay="" id="replay">

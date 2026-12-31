@@ -25,7 +25,7 @@ function startInvestigation(root) {
   };
   const stages = {
     observe: { label: '01 / OBSERVE', title: 'Establish the baseline.', summary: 'WS-01 can reach APP-01 through the firewall. Allowed application traffic and separate telemetry paths are visible.', status: 'Application route allowed', action: 'Establish expected behavior' },
-    investigate: { label: '02 / INVESTIGATE', title: 'Follow the process chain.', summary: 'A simulated PowerShell process starts under WINWORD.EXE on WS-01. Trace the event to Wazuh, then investigate the host and its reachable application.', status: 'Reachable; investigation open', action: 'Verify lineage, user, and intent' },
+    investigate: { label: '02 / INVESTIGATE', title: 'Follow the process chain.', summary: 'Word starts PowerShell on WS-01. Trace the event to Wazuh, then investigate the host and its reachable application.', status: 'Reachable; investigation open', action: 'Verify lineage, user, and intent' },
     contain: { label: '03 / CONTAIN', title: 'Reduce the exposure.', summary: 'WS-01 application traffic is blocked at the firewall in this model. WS-02 remains connected; WS-01 telemetry is preserved for follow-up.', status: 'WS-01 application route blocked', action: 'Preserve evidence; verify the block' }
   };
 
@@ -51,7 +51,7 @@ function startInvestigation(root) {
     root.querySelector('#soc-detail-copy').textContent = selected === 'ws01' && stage === 'contain'
       ? 'Application access is blocked for WS-01. Its Wazuh telemetry path stays available for follow-up and evidence preservation.'
       : selected === 'ws01' && stage === 'investigate'
-      ? 'A simulated process creation event links WINWORD.EXE to PowerShell. Review this lead in context before deciding whether it is malicious.'
+      ? 'Sysmon shows Word starting PowerShell. Review this lead in context before deciding whether it is malicious.'
       : asset.copy;
     const rows = [['Source', asset.source]];
     if (selected === 'ws01') {
